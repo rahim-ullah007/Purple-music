@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
+
+    <meta name="theme-color" content="#12091f">
+
+    <title>Purple Music</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+
+<body>
+
+<div id="app">
+
+
+    <!-- =========================
+         MAIN APP
+    ========================== -->
+
+    <main id="mainView">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="brand">
+                <span class="brand-icon">
+                    <i class="fa-solid fa-music"></i>
+                </span>
+
+                <span>Purple</span>
+            </div>
+
+
+            <button
+                class="icon-button"
+                id="topSearchButton"
+            >
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+        </header>
+
+
+
+        <!-- =========================
+             HOME
+        ========================== -->
+
+        <section
+            class="page active-page"
+            id="homePage"
+        >
+
+            <div class="greeting">
+
+                <p>WELCOME BACK</p>
+
+                <h1>
+                    Your music.<br>
+                    Your world.
+                </h1>
+
+            </div>
+
+
+            <!-- FEATURED -->
+
+            <section class="featured">
+
+                <div class="featured-info">
+
+                    <span class="eyebrow">
+                        FEATURED PLAYLIST
+                    </span>
+
+                    <h2>
+                        Purple Nights
+                    </h2>
+
+                    <p>
+                        Music for late nights,
+                        long rides and everything
+                        in between.
+                    </p>
+
+                    <button
+                        class="primary-button"
+                        id="featuredPlay"
+                    >
+
+                        <i class="fa-solid fa-play"></i>
+
+                        Play
+
+                    </button>
+
+                </div>
+
+
+                <img
+                    src="assets/covers/cover1.jpg"
+                    class="featured-image"
+                    id="featuredImage"
+                    alt="Featured playlist"
+                >
+
+            </section>
+
+
+
+            <!-- QUICK PICKS -->
+
+            <section class="content-section">
+
+                <div class="section-header">
+
+                    <h2>
+                        Made for you
+                    </h2>
+
+                    <button
+                        class="text-button"
+                        data-page="libraryPage"
+                    >
+                        See all
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="horizontal-list"
+                    id="homeSongs"
+                ></div>
+
+            </section>
+
+
+
+            <!-- RECENTLY PLAYED -->
+
+            <section class="content-section">
+
+                <div class="section-header">
+
+                    <h2>
+                        Recently played
+                    </h2>
+
+                </div>
+
+
+                <div
+                    class="song-list"
+                    id="recentSongs"
+                ></div>
+
+            </section>
+
+        </section>
+
+
+
+        <!-- =========================
+             SEARCH
+        ========================== -->
+
+        <section
+            class="page"
+            id="searchPage"
+        >
+
+            <div class="page-heading">
+
+                <h1>Search</h1>
+
+                <p>
+                    Find your next favorite song.
+                </p>
+
+            </div>
+
+
+            <div class="large-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Songs, artists, albums, playlists..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <div id="searchResults">
+
+                <div class="search-empty">
+
+                    <i class="fa-solid fa-music"></i>
+
+                    <h3>
+                        What are you listening to?
+                    </h3>
+
+                    <p>
+                        Search for songs, artists,
+                        albums or playlists.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             LIBRARY
+        ========================== -->
+
+        <section
+            class="page"
+            id="libraryPage"
+        >
+
+            <div class="page-heading">
+
+                <h1>Your Library</h1>
+
+                <p>
+                    Everything in one place.
+                </p>
+
+            </div>
+
+
+            <div class="library-tabs">
+
+                <button
+                    class="library-tab active"
+                    data-library="songs"
+                >
+                    Songs
+                </button>
+
+                <button
+                    class="library-tab"
+                    data-library="recent"
+                >
+                    Recent
+                </button>
+
+                <button
+                    class="library-tab"
+                    data-library="liked"
+                >
+                    Liked
+                </button>
+
+                <button
+                    class="library-tab"
+                    data-library="albums"
+                >
+                    Albums
+                </button>
+
+                <button
+                    class="library-tab"
+                    data-library="artists"
+                >
+                    Artists
+                </button>
+
+                <button
+                    class="library-tab"
+                    data-library="playlists"
+                >
+                    Playlists
+                </button>
+
+            </div>
+
+
+            <div
+                class="library-content"
+                id="libraryContent"
+            ></div>
+
+        </section>
+
+
+
+        <!-- =========================
+             FRIENDS
+        ========================== -->
+
+        <section
+            class="page"
+            id="friendsPage"
+        >
+
+            <div class="page-heading">
+
+                <h1>Friends</h1>
+
+                <p>
+                    Music you can share together.
+                </p>
+
+            </div>
+
+
+            <section class="friends-card">
+
+                <div class="friend-avatar">
+                    A
+                </div>
+
+                <div>
+
+                    <strong>
+                        Alex
+                    </strong>
+
+                    <p>
+                        Shared a playlist
+                    </p>
+
+                </div>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </section>
+
+
+            <section class="content-section">
+
+                <div class="section-header">
+
+                    <h2>
+                        Shared playlists
+                    </h2>
+
+                </div>
+
+
+                <div
+                    class="playlist-grid"
+                    id="friendPlaylists"
+                ></div>
+
+            </section>
+
+
+            <section class="content-section">
+
+                <div class="section-header">
+
+                    <h2>
+                        Friend activity
+                    </h2>
+
+                </div>
+
+
+                <div class="activity-list">
+
+                    <div class="activity">
+
+                        <div class="activity-avatar">
+                            R
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Rahim
+                            </strong>
+
+                            <p>
+                                is listening to Midnight Dreams
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity">
+
+                        <div class="activity-avatar">
+                            A
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Alex
+                            </strong>
+
+                            <p>
+                                created Late Night Drive
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================
+         BOTTOM NAVIGATION
+    ========================== -->
+
+    <nav class="bottom-nav">
+
+        <button
+            class="nav-item active"
+            data-page="homePage"
+        >
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>Home</span>
+
+        </button>
+
+
+        <button
+            class="nav-item"
+            data-page="searchPage"
+        >
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <span>Search</span>
+
+        </button>
+
+
+        <button
+            class="nav-item"
+            data-page="libraryPage"
+        >
+
+            <i class="fa-solid fa-book-open"></i>
+
+            <span>Library</span>
+
+        </button>
+
+
+        <button
+            class="nav-item"
+            data-page="friendsPage"
+        >
+
+            <i class="fa-solid fa-user-group"></i>
+
+            <span>Friends</span>
+
+        </button>
+
+    </nav>
+
+
+
+    <!-- =========================
+         MINI PLAYER
+    ========================== -->
+
+    <div
+        class="mini-player"
+        id="miniPlayer"
+    >
+
+        <img
+            id="miniCover"
+            src="assets/covers/cover1.jpg"
+            alt=""
+        >
+
+
+        <div
+            class="mini-info"
+            id="miniOpen"
+        >
+
+            <strong id="miniTitle">
+                Midnight Dreams
+            </strong>
+
+            <span id="miniArtist">
+                Luna
+            </span>
+
+        </div>
+
+
+        <button
+            class="mini-control"
+            id="miniPlay"
+        >
+
+            <i class="fa-solid fa-play"></i>
+
+        </button>
+
+
+        <button
+            class="mini-control"
+            id="miniNext"
+        >
+
+            <i class="fa-solid fa-forward-step"></i>
+
+        </button>
+
+
+        <div class="mini-progress">
+
+            <div id="miniProgressBar"></div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         FULL SCREEN PLAYER
+    ========================== -->
+
+    <div
+        class="now-playing-screen"
+        id="nowPlayingScreen"
+    >
+
+        <div class="now-playing-top">
+
+            <button
+                class="close-player"
+                id="closePlayer"
+            >
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </button>
+
+
+            <span>
+                NOW PLAYING
+            </span>
+
+
+            <button
+                class="icon-button"
+                id="queueButton"
+            >
+
+                <i class="fa-solid fa-list"></i>
+
+            </button>
+
+        </div>
+
+
+        <div class="large-art-container">
+
+            <img
+                id="largeCover"
+                src="assets/covers/cover1.jpg"
+                alt="Album artwork"
+            >
+
+        </div>
+
+
+        <div class="large-track-info">
+
+            <div>
+
+                <h1 id="largeTitle">
+                    Midnight Dreams
+                </h1>
+
+                <p id="largeArtist">
+                    Luna
+                </p>
+
+            </div>
+
+
+            <button
+                id="largeFavorite"
+                class="favorite-button"
+            >
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- LARGE PROGRESS -->
+
+        <div class="large-progress">
+
+            <input
+                type="range"
+                id="largeProgress"
+                min="0"
+                max="100"
+                value="0"
+            >
+
+            <div class="time-row">
+
+                <span id="largeCurrentTime">
+                    0:00
+                </span>
+
+                <span id="largeDuration">
+                    0:00
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- PLAYER CONTROLS -->
+
+        <div class="large-controls">
+
+            <button
+                id="largeShuffle"
+                class="secondary-control"
+            >
+
+                <i class="fa-solid fa-shuffle"></i>
+
+            </button>
+
+
+            <button
+                id="largePrevious"
+            >
+
+                <i class="fa-solid fa-backward-step"></i>
+
+            </button>
+
+
+            <button
+                class="large-play"
+                id="largePlay"
+            >
+
+                <i class="fa-solid fa-play"></i>
+
+            </button>
+
+
+            <button
+                id="largeNext"
+            >
+
+                <i class="fa-solid fa-forward-step"></i>
+
+            </button>
+
+
+            <button
+                id="largeRepeat"
+                class="secondary-control"
+            >
+
+                <i class="fa-solid fa-repeat"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- VOLUME -->
+
+        <div class="volume-control">
+
+            <i class="fa-solid fa-volume-low"></i>
+
+            <input
+                type="range"
+                id="largeVolume"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.8"
+            >
+
+            <i class="fa-solid fa-volume-high"></i>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         QUEUE
+    ========================== -->
+
+    <div
+        class="queue-panel"
+        id="queuePanel"
+    >
+
+        <div class="queue-header">
+
+            <h2>
+                Queue
+            </h2>
+
+            <button id="closeQueue">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <div
+            class="queue-list"
+            id="queueList"
+        ></div>
+
+    </div>
+
+
+
+    <!-- AUDIO -->
+
+    <audio
+        id="audio"
+        preload="metadata"
+    ></audio>
+
+
+</div>
+
+
+<script src="js/data.js"></script>
+<script src="js/player.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+
+</html>
